@@ -2,6 +2,8 @@
 
 pyfacebook is a Python library that let's us interface with the Facebook Messenger. This is how we can control our admin chatbot to interact with the players.
 
+pyfacebook came from a GitHub project that you can find info for here: https://github.com/sciyoshi/pyfacebook/
+
 ## Installing pyfacebook
 
 Navigate to /Mafia-Game-/libs/pyfacebook and run
