@@ -1,0 +1,15 @@
+# Setting up pyfacebook 
+
+pyfacebook is a Python library that let's us interface with the Facebook Messenger. This is how we can control our admin chatbot to interact with the players.
+
+## Installing pyfacebook
+
+Navigate to /Mafia-Game-/libs/pyfacebook and run
+
+>sudo python setup.py install
+
+You may encoutner an error saying that there is no module named setuptools. In that case, you'll have to additionally install setuptools 
+
+>wget https://bootstrap.pypa.io/ez_setup.py -O - | sudo python
+
+If the terminal seems to hang, it's because it's actually waiting for you to enter your [sudo] password, except the prompt for your password got muddled in the output. Just type your sudo password and it'll install setuptools for your Python.
