@@ -1,3 +1,6 @@
+# IGNORE THIS BECAUSE THIS DOESN'T WORK YET =(
+
+
 # Setting up pyfacebook 
 
 pyfacebook is a Python library that let's us interface with the Facebook Messenger. This is how we can control our admin chatbot to interact with the players.
