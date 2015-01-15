@@ -1,4 +1,6 @@
-Welcome to the Mafia-Game- wiki!
+# Worklog:
+
+**Jan 14] Derek**: Added initial framework! Check test/Detective_Test.java for an example on how it works!
 
 ## Mafia Account Credientials
 
