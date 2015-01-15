@@ -14,4 +14,18 @@ The character class is the abstract class from which all roles will inherit. Thi
 * **doAction()** will make the character perform his/her night action
 
 ## GameEngine
-This is the heart and soul of the game. The game engine will be the interface each player will be interacting with.
+This is the heart and soul of the game. The GameEngine will be the interface that the game will be controlled with.
+### Admin tools
+These are the interfaces for the game admins
+* **GameEngine.registerPlayer()** will register a player into the game
+* **GameEngine.assignCharacters()** will eventually randomly assign all roles in the game to all registered players
+* **GameEngine.assignCharacter()** assigns a single Player to a role
+* **GameEngine.performNightActions()** has all characters perform all their night actions
+
+### Player tools
+These are the interfaces for the game players
+* **GameEngine.setTarget()** has a Player set their targets for their role
+
+### Character tools
+These are the interfaces that the roles will use in their implementations
+* **GameEngine.getCharacter()** gets another human player's role in the game
