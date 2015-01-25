@@ -1,0 +1,15 @@
+= Admin Setup CLI =
+
+All administrative CLI commands will be in the form
+ mafia-admin <COMMAND> <PARAMS>
+
+== Supported Commands ==
+
+=== mafia-admin player-add [PLAYER_NAME] ===
+=== mafia-admin player-remove [PLAYER_NAME] ===
+=== mafia-admin role-add [ROLE_NAME] ===
+=== mafia-admin role-remove [ROLE_NAME] ===
+=== mafia-admin role-set-options [ROLE_NAME] [ROLE_OPTION] ===
+=== mafia-admin game-start ===
+
+
