@@ -39,7 +39,33 @@ As of January 25, 2015:
 * Ban players
 * Start the next game state (lynch/night actions)
 
-* Commands would be single "linux" program that simply writes to the database then terminates
+Commands would be single "linux" programs that simply writes to the database then terminates
+** mafia-player target <TARGET>
+** mafia-player last-will <LAST-WILL>
+** mafia-player lynch-target <TARGET>
+** mafia-admin get-data
+** mafia-admin ban <PLAYER>
+** mafia-admin execute-night-actions
+** mafia-admin execute-lynch
 
-### Night cycle ###
+On each command, we do not need to import the database into memory. We can query and insert data into the database using SQL (via DatabaseManager object in our GameEngine package). This means that if a command crashes the program, there is minimal consequence as long as the database is unaffected.
+
+#### Interfacing with the CLI ####
+Like with the setup, we can interface with the CLI via:
+* scripts
+* GUI
+* XMPP Facebook Messenger
+
+#### Asynchronous Framework ####
+We'll have to implement filelocks to ensure that multiple people trying to edit the database don't create conflicts.
+
+### Action State (Lynch and Night Action execution) ###
 ![](https://docs.google.com/drawings/d/1nAuYqn3PHazgx0nLiU00QUJ0kqGg9xHVH4UwemBv0Jg/pub?w=1128&h=552)
+
+#### Automatic data crunching ####
+During this state, there is no user interaction required. Our game engine will import all the data in the database into memory, execute all of the character actions, and rewrite the result into the database. 
+
+We'll have to lock the database at this time to ensure that no writes occur while the GameEngine is processing.
+
+#### Keeping track of state ####
+State can be tracked from within the database. We can add a table with a STATE value that we look up to verify the GameEngine's current state.
