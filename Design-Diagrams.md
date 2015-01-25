@@ -4,8 +4,9 @@ As of January 25, 2015:
 ![](https://docs.google.com/drawings/d/11DYj6NqlaCLoFFxf1Osc_Zh9Joa34MG4G-1HV0RW5QU/pub?w=1128&h=552)
 
 #### Potential Issues ####
--Unable to restore game state if the game crashes
--Large program operation overhead throughout all stages
+Unable to restore game state if the game crashes
+
+Large program operation overhead throughout all stages
 * Entire game program must be kept running to maintain data in Memory
 
 ## Breakdown into three-state design ##
@@ -14,9 +15,9 @@ As of January 25, 2015:
 ![](https://docs.google.com/drawings/d/1BorarVhQSe-QFqGWD0vuQLhRQ5Ma09nmR7K3WC3lUA0/pub?w=1128&h=552)
 
 #### Lightweight admin CLI interface ####
--Very few commands: player add/remove, role add/remove, role options, and start game
+Very few commands: player add/remove, role add/remove, role options, and start game
 
--Commands would be single "linux" program that simply writes to the database then terminates
+Commands would be single "linux" program that simply writes to the database then terminates
 * mafia-admin add-player <PLAYER>
 * mafia-admin add-role <ROLE>
 * mafia-admin config-role <OPTIONS>
