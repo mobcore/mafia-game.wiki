@@ -69,3 +69,15 @@ We'll have to lock the database at this time to ensure that no writes occur whil
 
 #### Keeping track of state ####
 State can be tracked from within the database. We can add a table with a STATE value that we look up to verify the GameEngine's current state.
+
+### Client/Server Design ###
+Putting all of the above design together, the server/client model will be:
+![](https://docs.google.com/drawings/d/1IcqaCC41J3Hp7UTBbP3qH_NjYpkcffu4rLKt382gAM4/pub?w=1534&h=587)
+
+#### Client Interfaces ####
+We will decide which interfaces to implement and provide to our users.
+
+#### Importance of the CLI ####
+The CLI interface will provide the universal access point to our GameEngine. By keeping the CLI as our main point of entry, we become more flexible in implementing our client interfaces. We'll also standardize the kind of data our clients will be able to modify, keeping our database safe from direct access.
+
+Also, most minor design changes in the GameEngine will propagate only to our CLI, and hopefully not to our clients.
