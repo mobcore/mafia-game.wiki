@@ -3,7 +3,7 @@
 As of January 25, 2015:
 ![](https://docs.google.com/drawings/d/11DYj6NqlaCLoFFxf1Osc_Zh9Joa34MG4G-1HV0RW5QU/pub?w=1128&h=552)
 
-#### Potential Issues ####
+### Potential Issues ###
 Unable to restore game state if the game crashes
 
 Large program operation overhead throughout all stages
@@ -11,10 +11,10 @@ Large program operation overhead throughout all stages
 
 ## Breakdown into three-state design ##
 
-### Setup state ###
+## Setup state ##
 ![](https://docs.google.com/drawings/d/1BorarVhQSe-QFqGWD0vuQLhRQ5Ma09nmR7K3WC3lUA0/pub?w=1128&h=552)
 
-#### Lightweight admin CLI interface ####
+### Lightweight admin CLI interface ###
 Very few commands: player add/remove, role add/remove, role options, and start game
 
 Commands would be single "linux" program that simply writes to the database then terminates
@@ -23,15 +23,15 @@ Commands would be single "linux" program that simply writes to the database then
 * mafia-admin config-role <OPTIONS>
 * mafia-admin start-game
 
-#### Interfacing to the admin CLI ####
+### Interfacing to the admin CLI ###
 * We can use scripting languages (ie. bash, python) to import common settings (ie. player options, player lists)
 * We can create a GUI that will execute these CLI commands or run these scripts
 * We can create a XMPP Facebook Messenger interface to execute these CLI commands or run these scripts
 
-### Player Activity cycle ###
+## Player Activity cycle ##
 ![](https://docs.google.com/drawings/d/1HRsr6ZpvWwe-BZ7fAVhutUh_I5M-H274R89Iyvk9kek/pub?w=1128&h=552)
 
-#### Asynchronous database modification ####
+### Asynchronous database modification ###
 Players require very little interfacing:
 * Set target(s)
 * Write last wills
@@ -52,34 +52,43 @@ Commands would be single "linux" programs that simply writes to the database the
 
 On each command, we do not need to import the database into memory. We can query and insert data into the database using SQL (via DatabaseManager object in our GameEngine package). This means that if a command crashes the program, there is minimal consequence as long as the database is unaffected.
 
-#### Interfacing with the CLI ####
+### Interfacing with the CLI ###
 Like with the setup, we can interface with the CLI via:
 * scripts
 * GUI
 * XMPP Facebook Messenger
 
-#### Asynchronous Framework ####
+### Asynchronous Framework ###
 We'll have to implement filelocks to ensure that multiple people trying to edit the database don't create conflicts.
 
-### Action State (Lynch and Night Action execution) ###
+## Action State (Lynch and Night Action execution) ##
 ![](https://docs.google.com/drawings/d/1nAuYqn3PHazgx0nLiU00QUJ0kqGg9xHVH4UwemBv0Jg/pub?w=1128&h=552)
 
-#### Automatic data crunching ####
+### Automatic data crunching ###
 During this state, there is no user interaction required. Our game engine will import all the data in the database into memory, execute all of the character actions, and rewrite the result into the database. 
 
 We'll have to lock the database at this time to ensure that no writes occur while the GameEngine is processing.
 
-#### Keeping track of state ####
+### Keeping track of state ###
 State can be tracked from within the database. We can add a table with a STATE value that we look up to verify the GameEngine's current state.
 
-### Client/Server Design ###
+## Client/Server Design ##
 Putting all of the above design together, the server/client model will be:
 ![](https://docs.google.com/drawings/d/1IcqaCC41J3Hp7UTBbP3qH_NjYpkcffu4rLKt382gAM4/pub?w=1534&h=587)
 
-#### Client Interfaces ####
+### Client Interfaces ###
 We will decide which interfaces to implement and provide to our users.
 
-#### Importance of the CLI ####
+### Importance of the CLI ###
 The CLI interface will provide the universal access point to our GameEngine. By keeping the CLI as our main point of entry, we become more flexible in implementing our client interfaces. We'll also standardize the kind of data our clients will be able to modify, keeping our database safe from direct access.
 
 Also, most minor design changes in the GameEngine will propagate only to our CLI, and hopefully not to our clients.
+
+### Interface crashes ###
+If one of our interfaces goes down, our players and our admins will be unable to play the game until they're running again.
+
+This means that we'll need to setup a cronjob to act as a daemon. We'll write a server program to periodically check that our interfaces are still running and reboot our interfaces if they've crashed.
+
+## Changes in Implementation ##
+
+Todo.
