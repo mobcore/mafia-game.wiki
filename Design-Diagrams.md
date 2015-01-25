@@ -10,6 +10,13 @@ Large program operation overhead throughout all stages
 * Entire game program must be kept running to maintain data in Memory
 
 ## Breakdown into three-state design ##
+Our new design breaks up our Mafia program into three different states.
+
+In these states, we will not have a Mafia program running continuously. Instead, each time we interact with the program, we run a small command which modifies our Mafia databases and then terminates.
+
+Player and Admin interactions with Mafia will be done through client interfaces. These interfaces will be running continuously. 
+
+The advantage of this is that our main Mafia game data is safely stored in a database on disk. The Mafia program itself then cannot "crash" and go down in the middle of a two-week game. The only "crashable" section will be our client interfaces, which will not affect our game data if they crash.
 
 ## Setup state ##
 ![](https://docs.google.com/drawings/d/1BorarVhQSe-QFqGWD0vuQLhRQ5Ma09nmR7K3WC3lUA0/pub?w=1128&h=552)
