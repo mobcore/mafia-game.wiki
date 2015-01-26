@@ -17,10 +17,10 @@ OPTional parameters will act as filters for a command.
 
 For example
  mafia-player get-info
- '' > returns all information about the player ''
- '' > eg. name, role, last-will info, targets, etc''
+ > returns all information about the player
+ > eg. name, role, last-will info, targets, etc
  mafia-player get-info last-will
- '' > returns only last-will information ''
+ > returns only last-will information
 
 = Admin Setup CLI =
 
