@@ -1,0 +1,43 @@
+= Database format =
+The database will be in SQL. 
+
+= DATA table = 
+The data table will contain the following fields:
+{| class="wikitable"
+|-
+! '''Fieldname'''
+! '''Format'''
+! '''Contents'''
+|-
+| Name [KEY]
+| TEXT
+| The Player name
+|-
+| ROLE
+| TEXT
+| The player's role
+|-
+| SIDE
+| TEXT
+| The player's affiliation (Mafia, Town, Triad, Neutral)
+|-
+| ALIVE
+| INTEGER
+| 1 if the player is alive, 0 if the player is dead
+|-
+| TARGETS
+| TEXT
+| <nowiki>## separated list of Players. (ie. Derek##Harris##Andy)</nowiki>
+|-
+| LYNCH_TARGET
+| TEXT
+| A player's name for a lynch target
+|-
+| DOUSED
+| INTEGER
+| 1 if the player has been doused, 0 if the player has not
+|-
+| ROLE_DATA
+| STRING
+| <nowiki>## separated list of various role-specific data (ie. has veteran used his night action?)</nowiki>
+|}
