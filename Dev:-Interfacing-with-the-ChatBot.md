@@ -2,7 +2,10 @@
 http://www.profanity.im/
 https://www.openhub.net/p/profanity/
 http://www.profanity.im/images/prof-1.png/
-- This one written in C looks most promising
+- This one written in C looks most promising and really complicated
+
+https://github.com/GNOME/empathy
+- This one is promising too and in C but also complicated
 
 https://github.com/dtompkins/fbcmd
 - Facebook in terminal
