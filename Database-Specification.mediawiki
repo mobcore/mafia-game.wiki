@@ -1,8 +1,8 @@
 = Database format =
 The database will be in SQL. 
 
-= DATA table = 
-The data table will contain the following fields:
+= PLAYER_DATA table = 
+The DATA table will contain the following fields:
 {| class="wikitable"
 |-
 ! '''Fieldname'''
@@ -40,4 +40,42 @@ The data table will contain the following fields:
 | ROLE_DATA
 | STRING
 | <nowiki>## separated list of various role-specific data (ie. has veteran used his night action?)</nowiki>
+|}
+
+= GAME_DATA Table =
+The GAME_DATA table will hold a single row which stores the following information:
+{| class="wikitable"
+|-
+! '''Fieldname'''
+! '''Format'''
+! '''Contents'''
+|-
+| DAY_COUNT
+| INTEGER
+| The current day count. The game begins on Day 1. The day increments after all night actions are executed.
+|}
+
+= GAME_HISTORY Table =
+The GAME_HISTORY table will hold information on all night actions that occurred in the game.
+{| class="wikitable"
+|-
+! '''Fieldname'''
+! '''Format'''
+! '''Contents'''
+|-
+| NAME
+| STRING
+| The name of the player performing the action.
+|-
+| DAY
+| INTEGER
+| The day on which the action was performed.
+|-
+| INTENDED_ACTION
+| STRING
+| The intended action.
+|-
+| ACTUAL_ACTION
+| STRING
+| The actual action result.
 |}
