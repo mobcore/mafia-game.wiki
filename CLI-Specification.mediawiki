@@ -1,34 +1,42 @@
 = Admin Setup CLI =
 
 All administrative CLI commands will be in the form
- mafia-admin <COMMAND> <PARAMS>
+ mafia-setup <COMMAND> <PARAMS>
+
+mafia-admin commands will be used to set up a Mafia game.
 
 == Supported Commands ==
 
-==== mafia-admin player-add [PLAYER_NAME] ====
-==== mafia-admin player-remove [PLAYER_NAME] ====
-==== mafia-admin role-add [ROLE_NAME] ====
-==== mafia-admin role-remove [ROLE_NAME] ====
-==== mafia-admin role-set-options [ROLE_NAME] [ROLE_OPTION] ====
-==== mafia-admin game-start ====
+==== mafia-setup player-add [PLAYER_NAME] ====
+==== mafia-setup player-remove [PLAYER_NAME] ====
+==== mafia-setup role-add [ROLE_NAME] ====
+==== mafia-setup role-remove [ROLE_NAME] ====
+==== mafia-setup role-set-options [ROLE_NAME] [ROLE_OPTION] ====
+==== mafia-admin game-clear
+==== mafia-setup game-start ====
 
-= Admin Daytime CLI = 
+= Admin Game CLI = 
 
 All administrative CLI commands will be in the form
  mafia-admin <COMMAND> <PARAMS>
+
+mafia-admin commands will be used to moderate the game.
 
 == Supported Commands ==
 
 ==== mafia-admin player-ban [PLAYER_NAME] ====
 ==== mafia-admin player-data [PLAYER_NAME] ====
 ==== mafia-admin game-data ====
+==== mafia-admin game-history [OPT_DAY_COUNT] ====
 ==== mafia-admin game-execute-night-actions ====
 ==== mafia-admin game-execute-lynch ====
 
-= Player Daytime CLI =
+= Player Game CLI =
 
-All administrative CLI commands will be in the form
+All Game administrative CLI commands will be in the form
  mafia-player <USER_NAME> <COMMAND> <PARAMS>
+
+mafia-player commands will be used for players to interact with the game.
 
 ==== mafia-player [USER_NAME] target-action [PLAYER_NAME] ====
 ==== mafia-player [USER_NAME] target-lynch [PLAYER_NAME] ====
