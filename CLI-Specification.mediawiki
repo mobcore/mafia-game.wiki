@@ -12,4 +12,9 @@ All administrative CLI commands will be in the form
 === mafia-admin role-set-options [ROLE_NAME] [ROLE_OPTION] ===
 === mafia-admin game-start ===
 
+= Admin Daytime CLI = 
 
+All administrative CLI commands will be in the form
+ mafia-admin <COMMAND> <PARAMS>
+
+== Supported Commands ==
