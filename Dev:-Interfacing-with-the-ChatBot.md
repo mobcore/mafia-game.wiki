@@ -1,7 +1,7 @@
 # IGNORE THIS BECAUSE THIS DOESN'T WORK YET =(
 http://www.profanity.im/
-https://www.openhub.net/p/profanity
-http://www.profanity.im/images/prof-1.png
+https://www.openhub.net/p/profanity/
+http://www.profanity.im/images/prof-1.png/
 - This one written in C looks most promising
 
 https://github.com/dtompkins/fbcmd
