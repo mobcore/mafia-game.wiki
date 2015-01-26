@@ -1,7 +1,13 @@
+= Database API =
+
+The following Java commands will allow access and modification of the database:
+
+==== 
+
 = Database Format =
 The database will be in SQL. 
 
-= PLAYER_DATA Table = 
+== PLAYER_DATA Table ==
 The DATA table will contain the following fields:
 {| class="wikitable"
 |-
@@ -42,7 +48,7 @@ The DATA table will contain the following fields:
 | <nowiki>## separated list of various role-specific data (ie. has veteran used his night action?)</nowiki>
 |}
 
-= GAME_DATA Table =
+== GAME_DATA Table ==
 The GAME_DATA table will hold a single row which stores the following information:
 {| class="wikitable"
 |-
@@ -55,7 +61,7 @@ The GAME_DATA table will hold a single row which stores the following informatio
 | The current day count. The game begins on Day 1. The day increments after all night actions are executed.
 |}
 
-= GAME_HISTORY Table =
+== GAME_HISTORY Table ==
 The GAME_HISTORY table will hold information on all night actions that occurred in the game.
 {| class="wikitable"
 |-
