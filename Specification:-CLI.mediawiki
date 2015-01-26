@@ -11,10 +11,10 @@ In order for all commands to be uniform in behaviour, they will all conform to t
 
 = Admin Setup CLI =
 
-All administrative CLI commands will be in the form
+All administrative setup CLI commands will be in the form
  mafia-setup <COMMAND> <PARAMS>
 
-mafia-admin commands will be used to set up a Mafia game.
+mafia-setup commands will be used to set up a Mafia game.
 
 == Supported Commands ==
 
