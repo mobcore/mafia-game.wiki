@@ -1,5 +1,10 @@
 # IGNORE THIS BECAUSE THIS DOESN'T WORK YET =(
 
+https://github.com/dtompkins/fbcmd
+- Facebook in terminal
+
+https://github.com/oconnor663/fbmessenger
+- Facebook chat interface in python which no longer works.
 
 # Setting up pyfacebook 
 
