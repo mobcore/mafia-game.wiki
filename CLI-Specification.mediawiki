@@ -18,3 +18,19 @@ All administrative CLI commands will be in the form
  mafia-admin <COMMAND> <PARAMS>
 
 == Supported Commands ==
+
+=== mafia-admin player-ban [PLAYER_NAME] ===
+=== mafia-admin player-data [PLAYER_NAME] ===
+=== mafia-admin game-data ===
+=== mafia-admin game-execute-night-actions ===
+=== mafia-admin game-execute-lynch ===
+
+= Player Daytime CLI =
+
+All administrative CLI commands will be in the form
+ mafia-player <USER_NAME> <COMMAND> <PARAMS>
+
+=== mafia-player [USER_NAME] target-action [PLAYER_NAME] ===
+=== mafia-player [USER_NAME] target-lynch [PLAYER_NAME] ===
+=== mafia-player [USER_NAME] set-last-will [LAST_WILL] ===
+=== mafia-player [USER_NAME] get-info ===
