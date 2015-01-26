@@ -12,7 +12,7 @@ Player data will be information on the following:
 * Game-specific options (ie. Investigator results)
 * [admin only] Doused
 
-==== [OPT] parameters ====
+==== OPT parameters ====
 OPTional parameters will act as filters for a command.
 
 For example
@@ -22,7 +22,7 @@ For example
  mafia-player get-info last-will
  > returns only last-will information
 
-==== [...] parameters ===
+==== ... parameters ===
 List... parameters will have an unspecified number of parameters.
 
 For example
