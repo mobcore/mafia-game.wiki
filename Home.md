@@ -8,5 +8,5 @@ These credentials will be used to log into the Mafia admin Facebook account and 
 
 >harrisispheg (at) gmail.com
 
->harrisisgay
+>Removed pw for security purposes
 
