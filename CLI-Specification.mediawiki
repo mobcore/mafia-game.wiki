@@ -1,33 +1,13 @@
-= Definitions =
-==== Player Data ====
-Player data will be information on the following:
-* Real-world name
-* Mafia Role
-* Mafia affiliation (Side)
-* Alive/Dead
-* List of night action targets
-* Lynch vote target
-* Last Will
-* Class specific information (ie. Veteran fired his shot?)
-* Game-specific options (ie. Investigator results)
-* [admin only] Doused
+= CLI output =
+The CLI provides an interface for all client-facing interfaces to interact with our Mafia GameEngine and our Mafia databases.
 
-==== OPT parameters ====
-OPTional parameters will act as filters for a command.
+In order for all commands to be uniform in behaviour, they will all conform to the following specifications:
 
-For example
- mafia-player get-info
- > returns all information about the player
- > eg. name, role, last-will info, targets, etc
- mafia-player get-info last-will
- > returns only last-will information
+ Can be called on a single Linux command line
 
-==== ... parameters ===
-List... parameters will have an unspecified number of parameters.
+ Prints "Success: [additional info]" and exits with error code 0 on success
 
-For example
- mafia-player "Derek" set-target "Harris" "Connie" "Kaibo"
- > Sets Harris, Connie and Kaibo as Derek's night action targets.
+ Prints "Failure: [additional info]" and exits with error code 1 on failure
 
 = Admin Setup CLI =
 
@@ -96,3 +76,59 @@ Set the target as a user's lynch vote.
 Set's the user's last will.
 ==== mafia-player [USER_NAME] get-info [OPT_DATA_FIELDNAME] ====
 Retrieves a user's specified data.
+
+= Definitions =
+==== Player Data ====
+Player data will be information on the following:
+* Real-world name
+* Mafia Role
+* Mafia affiliation (Side)
+* Alive/Dead
+* List of night action targets
+* Lynch vote target
+* Last Will
+* Class specific information (ie. Veteran fired his shot?)
+* Game-specific options (ie. Investigator results)
+* [admin only] Doused
+
+==== OPT parameters ====
+OPTional parameters will act as filters for a command.
+
+For example
+ mafia-player get-info
+ > returns all information about the player
+ > eg. name, role, last-will info, targets, etc
+ mafia-player get-info last-will
+ > returns only last-will information
+
+==== [...] parameters ====
+List... parameters will have an unspecified number of parameters.
+
+For example
+ mafia-player "Derek" set-target "Harris" "Connie" "Kaibo"
+ > Sets Harris, Connie and Kaibo as Derek's night action targets.
+
+= Rationale for Specifications = 
+The CLI provides an interface for all client-facing interfaces to interact with our Mafia GameEngine and our Mafia databases. We want them to be uniform in behaviour so that they can be easily integrated into scripts (bash, python, etc). Our scripts can then easily error-check and easily extract information to be displayed to the user.
+
+In order for all commands to be uniform in behaviour, they must all conform to the following specifications:
+
+==== Can be called on a Linux command line ====
+
+As long as each command can be called in a single line in a Linux terminal, it is acceptable.
+
+''mafia-player "Derek" set-target "Eleanor"''
+''java Mafia.CLI mafia-player "Derek" set-target "Eleanor"''
+
+Java preambles are permitted. We can always use aliases to shortcut around the java preambles.
+
+==== Prints "Success: [additional info]" and exits with error code 0 on success ====
+
+This is required in case we decide to use scripts. Having uniform output and exit codes will make it easy to verify that our command executed successfully. We can also have scripts <code>grep</code> for our success message if they are all formatted this way.
+
+==== Prints "Failure: [additional info]" and exits with error code 1 on failure ====
+
+Same as above.
+
+
+
