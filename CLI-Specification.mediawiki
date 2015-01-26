@@ -12,7 +12,7 @@ Player data will be information on the following:
 * Game-specific options (ie. Investigator results)
 * [admin only] Doused
 
-==== [OPT...] parameters ====
+==== [OPT] parameters ====
 OPTional parameters will act as filters for a command.
 
 For example
@@ -21,6 +21,13 @@ For example
  > eg. name, role, last-will info, targets, etc
  mafia-player get-info last-will
  > returns only last-will information
+
+==== [...] parameters ===
+List... parameters will have an unspecified number of parameters.
+
+For example
+ mafia-player "Derek" set-target "Harris" "Connie" "Kaibo"
+ > Sets Harris, Connie and Kaibo as Derek's night action targets.
 
 = Admin Setup CLI =
 
@@ -59,12 +66,16 @@ mafia-admin commands will be used to moderate the game.
 
 ==== mafia-admin player-ban [PLAYER_NAME] ====
 Bans a player. This player will be "killed".
-==== mafia-admin player-data [PLAYER_NAME] ====
+==== mafia-admin player-data [PLAYER_NAME] [OPT_DATA_FILEDNAME] ====
 Retrieves a specified player's data.
 ==== mafia-admin game-data ====
+Retrieves the game data.
 ==== mafia-admin game-history [OPT_DAY_COUNT] ====
+Retrieves all of the play-by-play records. OPT_DAY_COUNT will return only the play-by-play record of the specified day. ''(not yet implemented)''
 ==== mafia-admin game-execute-night-actions ====
+Ends the day and executes all night actions. A new day will begin after this command. All player targets will be reset. All lynch votes will be reset.
 ==== mafia-admin game-execute-lynch ====
+Counts up the lynch votes and lynches the most popular target. All player lynch votes will be reset.
 
 = Player Game CLI =
 
@@ -73,7 +84,15 @@ All Game administrative CLI commands will be in the form
 
 mafia-player commands will be used for players to interact with the game.
 
-==== mafia-player [USER_NAME] target-action [PLAYER_NAME] ====
+mafia-player commands require a username so that the command knows which player's information to modify. Our client interfaces will have to deal with authentication. It would be much simpler if we didn't deal with that here.
+
+== Supported Commands ==
+
+==== mafia-player [USER_NAME] target-action [PLAYER_NAME...] ====
+Sets the target(s) for a user's night action.
 ==== mafia-player [USER_NAME] target-lynch [PLAYER_NAME] ====
+Set the target as a user's lynch vote.
 ==== mafia-player [USER_NAME] set-last-will [LAST_WILL] ====
-==== mafia-player [USER_NAME] get-info ====
+Set's the user's last will.
+==== mafia-player [USER_NAME] get-info [OPT_DATA_FIELDNAME] ====
+Retrieves a user's specified data.
