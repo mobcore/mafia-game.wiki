@@ -1,3 +1,17 @@
+= Definitions =
+==== Player Data ====
+Player data will be information on the following:
+* Real-world name
+* Mafia Role
+* Mafia affiliation (Side)
+* Alive/Dead
+* List of night action targets
+* Lynch vote target
+* Last Will
+* Class specific information (ie. Veteran fired his shot?)
+* Game-specific options (ie. Investigator results)
+* [admin only] Doused
+
 = Admin Setup CLI =
 
 All administrative CLI commands will be in the form
@@ -8,12 +22,21 @@ mafia-admin commands will be used to set up a Mafia game.
 == Supported Commands ==
 
 ==== mafia-setup player-add [PLAYER_NAME] ====
+Registers a player to the Mafia game.
 ==== mafia-setup player-remove [PLAYER_NAME] ====
+Removes a player from the Mafia game.
 ==== mafia-setup role-add [ROLE_NAME] ====
+Adds a role to the Mafia game. This means that this role will be used in this round of Mafia.
 ==== mafia-setup role-remove [ROLE_NAME] ====
+Removes a role from the Mafia game. This means that this role will not be used in this round of Mafia.
 ==== mafia-setup role-set-options [ROLE_NAME] [ROLE_OPTION] ====
-==== mafia-admin game-clear
+Sets role-specific options for this game of Mafia. 
+''(currently not an available command)''
+==== mafia-admin game-clear ====
+Resets the current game configuration. All players are removed from the Mafia game. All roles are removed from the Mafia game. All options are set to default.
+''(implementation: DatabaseManager.init() resets the database)''
 ==== mafia-setup game-start ====
+Starts the Mafia game. All added players will be randomly assigned a role.
 
 = Admin Game CLI = 
 
@@ -25,7 +48,9 @@ mafia-admin commands will be used to moderate the game.
 == Supported Commands ==
 
 ==== mafia-admin player-ban [PLAYER_NAME] ====
+Bans a player. This player will be "killed".
 ==== mafia-admin player-data [PLAYER_NAME] ====
+Retrieves a specified player's data.
 ==== mafia-admin game-data ====
 ==== mafia-admin game-history [OPT_DAY_COUNT] ====
 ==== mafia-admin game-execute-night-actions ====
