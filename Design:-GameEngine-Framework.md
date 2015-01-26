@@ -4,8 +4,12 @@
 # GameEngine CLI
 Owned by **Andy** and **Kaibo**.
 
+The CLI Specification can be found [here](https://github.com/HarrisLin/MafiaGame/wiki/Specification:-CLI)
+
 # GameEngine Action
 Owned by **Connie** and **Eleanor**.
 
 # DatabaseManager
 Owned by **Harris** and **Derek**.
+
+The Database Specification can be found [here](https://github.com/HarrisLin/MafiaGame/wiki/Specification:--Database)
