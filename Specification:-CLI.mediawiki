@@ -118,6 +118,7 @@ In order for all commands to be uniform in behaviour, they must all conform to t
 As long as each command can be called in a single line in a Linux terminal, it is acceptable.
 
 ''mafia-player "Derek" set-target "Eleanor"''
+
 ''java Mafia.CLI mafia-player "Derek" set-target "Eleanor"''
 
 Java preambles are permitted. We can always use aliases to shortcut around the java preambles.
