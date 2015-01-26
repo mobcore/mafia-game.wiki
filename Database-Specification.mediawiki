@@ -1,7 +1,7 @@
-= Database format =
+= Database Format =
 The database will be in SQL. 
 
-= PLAYER_DATA table = 
+= PLAYER_DATA Table = 
 The DATA table will contain the following fields:
 {| class="wikitable"
 |-
