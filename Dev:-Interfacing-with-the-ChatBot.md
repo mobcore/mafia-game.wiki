@@ -1,4 +1,8 @@
 # IGNORE THIS BECAUSE THIS DOESN'T WORK YET =(
+https://developer.pidgin.im/wiki/UsingPidginMercurial
+- This doesn't interact with facebook I don't think rather its one chat client
+
+
 http://www.profanity.im/
 https://www.openhub.net/p/profanity/
 http://www.profanity.im/images/prof-1.png/
