@@ -2,6 +2,8 @@
 https://developer.pidgin.im/wiki/UsingPidginMercurial
 - This doesn't interact with facebook I don't think rather its one chat client
 
+https://github.com/jcbrand/converse.js
+- This one too
 
 http://www.profanity.im/
 https://www.openhub.net/p/profanity/
