@@ -1,8 +1,27 @@
 = Database API =
 
-The following Java commands will allow access and modification of the database:
+=== DatabaseManager ===
+The following Java methods will allow access and modification of the database:
 
-==== 
+==== void DatabaseManager.init() ====
+Completely wipes the database and recreates empty tables.
+
+==== boolean DatabaseManager.addData(Character character) ====
+Exports all character data to the database.
+
+==== Character DatabaseManager.getData(Player player) ====
+Imports a Character object from the player's data in the database
+
+=== Character ===
+
+The following Java methods need to be overwritten in each role-specific Character class in order to save role-specific information to the database with DatabaseManager.addData():
+
+==== String getDatabaseRoleInfoString() ====
+Creates a String with data fields separated by "<nowiki>##</nowiki>" symbols.
+
+==== boolean importDatabaseRoleInfo(String role_info) ====
+Imports Character data by parsing a string constructed by getDatabaseRoleInfoString()
+
 
 = Database Format =
 The database will be in SQL. 
