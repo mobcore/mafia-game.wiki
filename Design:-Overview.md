@@ -95,7 +95,3 @@ Also, most minor design changes in the GameEngine will propagate only to our CLI
 If one of our interfaces goes down, our players and our admins will be unable to play the game until they're running again.
 
 This means that we'll need to setup a cronjob to act as a daemon. We'll write a server program to periodically check that our interfaces are still running and reboot our interfaces if they've crashed.
-
-## Changes in Implementation ##
-
-Todo.
