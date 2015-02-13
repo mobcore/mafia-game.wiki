@@ -57,7 +57,9 @@ Give yourself write permissions
 
 Find and change the following line from:
 >$self->{SIDS}->{default}->{ssl_ca_path} = '';
+
 to:
+
 >$self->{SIDS}->{default}->{ssl_ca_path} = '/etc/ssl/certs';
 
 Restore permissions
