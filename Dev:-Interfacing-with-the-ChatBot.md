@@ -40,11 +40,11 @@ If the terminal seems to hang, it's because it's actually waiting for you to ent
 
 ## Installing Perl
 
- sudo apt-get install perl
+>sudo apt-get install perl
 
 ### Installing Net::XMPP
 
- sudo apt-get install perl-doc
- cpan
- 
- cpan1> install Net::XMPP
+>sudo apt-get install perl-doc
+>cpan
+>
+>cpan1> install Net::XMPP
