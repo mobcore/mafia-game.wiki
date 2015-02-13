@@ -55,6 +55,9 @@ If the terminal seems to hang, it's because it's actually waiting for you to ent
 Give yourself write permissions
 >sudo chmod 777 /usr/local/share/perl/5.14.2/XML/Stream.pm
 
+Open the file:
+>sudo gedit /usr/local/share/perl/5.14.2/XML/Stream.pm
+
 Find and change the following line from:
 >$self->{SIDS}->{default}->{ssl_ca_path} = '';
 
