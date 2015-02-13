@@ -45,6 +45,7 @@ If the terminal seems to hang, it's because it's actually waiting for you to ent
 ### Installing Net::XMPP
 
 >sudo apt-get install perl-doc
+>
 >sudo cpan
 >
 >cpan1> install Net::XMPP
