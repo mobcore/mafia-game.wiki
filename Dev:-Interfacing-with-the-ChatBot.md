@@ -36,3 +36,15 @@ You may encoutner an error saying that there is no module named setuptools. In t
 >wget https://bootstrap.pypa.io/ez_setup.py -O - | sudo python
 
 If the terminal seems to hang, it's because it's actually waiting for you to enter your [sudo] password, except the prompt for your password got muddled in the output. Just type your sudo password and it'll install setuptools for your Python.
+
+
+## Installing Perl
+
+ sudo apt-get install perl
+
+### Installing Net::XMPP
+
+ sudo apt-get install perl-doc
+ cpan
+ 
+ cpan1> install Net::XMPP
